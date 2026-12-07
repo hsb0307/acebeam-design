@@ -432,6 +432,24 @@
   font-size: .78rem; color: rgba(255, 255, 255, .6);
 }
 
+/* ---------- Buying guide：导语双列（仅首页 #guide） ----------
+   #guide 的 .seo-intro 只有两段，单列时右侧整片留白；PC 端改两列铺满版面。
+   行长契约（DESIGN.md「<80 字符/行」）靠「每列仍约 62ch」保住：总列宽 = 两列
+   62ch + 2.6rem 列距，正好还原 common.css 单列版 62ch 的阅读节奏，不是单纯把文字拉宽。
+   992px 以下回落 common.css 的默认单列块级排版（上下排列）。 */
+@media (min-width: 992px) {
+  #guide .seo-intro {
+    /* 列宽 = 两列 62ch + 列距，与 common.css 单列版同量出（不手写死宽度，换字体也不跑偏） */
+    max-width: calc(2 * 62ch + 2.6rem);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* minmax(0,1fr) 防长单词/链接撑破列 */
+    gap: 0 2.6rem;
+    align-items: start;
+  }
+  /* 并排后不需要段间下边距（两段不等高时由顶部对齐处理） */
+  #guide .seo-intro p { margin-bottom: 0; }
+}
+
 /* ---------- Distributor band ----------
    样式已抽到 common.css（首页与详情页共用），此处不再重复定义 */
 
