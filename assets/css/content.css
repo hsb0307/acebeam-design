@@ -263,15 +263,36 @@
 .cc-value a { color: var(--ac-ink); text-decoration: none; }
 .cc-value a:hover { color: var(--ac-beacon-text); }
 .cc-note { margin: .15rem 0 0; font-size: .8rem; color: var(--ac-slate); }
+/* Company 面板横跨 .contact-layout 两列：左地址卡、右地图卡 */
+.panel-company {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+  gap: .4rem 1.75rem;
+  align-items: center;
+}
+.panel-company .panel-title { grid-column: 1 / -1; }
 .map-box {
-  border: 1px solid var(--ac-line);
   border-radius: var(--radius);
   overflow: hidden;
-  aspect-ratio: 16 / 9;
-  background: var(--ac-mist);
-  display: flex; align-items: center; justify-content: center;
-  color: var(--ac-slate); font-size: .86rem;
+  padding: 1.25rem 1.5rem;
+  background-color: var(--ac-navy);
+  background-image: linear-gradient(rgba(255, 255, 255, .055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .055) 1px, transparent 1px);
+  background-size: 34px 34px;
+  color: var(--ac-white);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: .3rem;
+  text-align: center;
 }
+.map-box svg { width: 34px; height: 34px; color: var(--ac-beacon); }
+.map-box strong { font-family: var(--font-display); font-size: 1rem; letter-spacing: .02em; }
+.map-box span { color: rgba(255, 255, 255, .78); font-size: .84rem; }
+.map-box a {
+  color: var(--ac-beacon); margin-top: .35rem;
+  font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+}
+.map-box a:hover { color: var(--ac-white); }
 
 /* ---------- 6. 404 ---------- */
 .error-wrap {
@@ -432,6 +453,7 @@
 }
 @media (max-width: 991.98px) {
   .blog-layout, .article-layout, .contact-layout { grid-template-columns: 1fr; }
+  .panel-company { grid-template-columns: 1fr; }
   .toc-card { position: static; }
   .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
