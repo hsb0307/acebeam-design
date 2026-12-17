@@ -458,10 +458,9 @@ img { max-width: 100%; height: auto; }
 
 /* ---------- 5. Page Title band（浅色页头，对齐效果图） ---------- */
 .page-band {
-  background: var(--ac-white);
-  color: var(--ac-ink);
+  background: var(--ac-navy);
+  color: var(--ac-white);
   padding: 2rem 0 1.7rem;
-  border-bottom: 1px solid var(--ac-line);
 }
 .page-band .page-band-inner {
   display: flex; align-items: center; justify-content: space-between;
@@ -469,22 +468,27 @@ img { max-width: 100%; height: auto; }
 }
 .page-band .page-band-copy { flex: 1 1 460px; min-width: 0; }
 .page-band h1 {
-  color: var(--ac-ink);
+  color: var(--ac-white);
   font-size: clamp(1.5rem, 3vw, 2.2rem);
   font-weight: 800; letter-spacing: .01em;
   margin: 0;
 }
 .page-band .page-band-desc {
-  color: var(--ac-slate); max-width: 760px;
+  color: rgba(255, 255, 255, .78); max-width: 760px;
   margin: .5rem 0 0; font-size: .95rem;
 }
 /* 页头右侧内联面包屑（效果图中位于标题同一行、以竖线分隔） */
 .page-band .breadcrumb-inline {
   flex: none; margin: 0; padding-left: 1.4rem;
-  border-left: 1px solid var(--ac-line);
+  border-left: 1px solid rgba(255, 255, 255, .22);
   font-size: .82rem;
 }
 .page-band .breadcrumb-inline .breadcrumb { margin: 0; }
+/* 深蓝底上的链接必须用品牌橙（4.63），文字档 #c24700 压 navy 只有 3.47 */
+.page-band .breadcrumb-item a { color: var(--ac-beacon); }
+.page-band .breadcrumb-item a:hover { color: var(--ac-white); }
+.page-band .breadcrumb-item.active { color: var(--ac-white); }
+.page-band .breadcrumb-item + .breadcrumb-item::before { color: rgba(255, 255, 255, .5); }
 @media (max-width: 767.98px) {
   .page-band { padding: 1.5rem 0 1.3rem; }
   .page-band .breadcrumb-inline {

@@ -459,3 +459,29 @@
   .hero-slider .swiper-button-next { display: none; } /* 手机端保留滑动+分页，隐藏箭头 */
   .hero-slider .swiper-pagination { bottom: 18px; }
 }
+
+/* ---------- Buying guide：导语双列（仅首页 #guide） ----------
+   #guide 的 .seo-intro 只有两段，单列时右侧整片留白（1440 下 724px 的阅读列只占容器
+   1296px 的一半）。PC 端改两列铺满版面，992px 以下回落 common.css 的默认单列纵向排版。
+
+   行长契约实测（DESIGN.md「<80 字符/行」，Aldrich 下 ch 与 Source Sans 3 不同，
+   故不写死 62ch 而用容器等分 + 实测回归）：
+     单列 1440：p1 79.2 / p2 86.0 字符每行（p2 已破 80 上限）
+     双列 1440：p1 66.0 / p2 64.5     —— 列宽 627px
+     双列  992：p1 49.5 / p2 51.6     —— 列宽 447px，lg 断点最窄仍 ≥45
+   体积上不是把文字拉宽，而是把原来空着的右半幅用起来。 */
+@media (min-width: 992px) {
+  #guide .seo-intro {
+    /* 必须覆盖 common.css 的 `.seo-intro{max-width:62ch}`：那条上限原本是为「单列 ≤80 字符/行」
+       而设，双列时再留着它会把两列一起挤成 341px（实测 39.6 字符/行，行长过短）。
+       行长控制权交给列宽（等分容器）+ 实测回归，max-width 不再参与。 */
+    max-width: none;
+    display: grid;
+    /* minmax(0,1fr) 防长单词（"21700"、URL）撑破列；两列严格等分 */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* 行距 .85rem 只在将来出现第 3 段时生效，单行时不占高度 */
+    gap: .85rem 2.6rem;
+    align-items: start;   /* 两段不等高时顶部对齐，不让短的那段被拉伸 */
+  }
+  #guide .seo-intro p { margin-bottom: 0; }
+}
