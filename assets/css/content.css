@@ -288,6 +288,7 @@
 .map-box svg { width: 34px; height: 34px; color: var(--ac-beacon); }
 .map-box strong { font-family: var(--font-display); font-size: 1rem; letter-spacing: .02em; }
 .map-box span { color: rgba(255, 255, 255, .78); font-size: .84rem; }
+/* 深蓝底上的链接必须用品牌橙（4.63），文字档压 navy 只有 3.47 */
 .map-box a {
   color: var(--ac-beacon); margin-top: .35rem;
   font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;

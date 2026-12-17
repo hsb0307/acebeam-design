@@ -172,7 +172,7 @@ grep -o 'url: *"[^"]*"' assets/js/products.js | sort | uniq -c
 
 ## 9. 下一批动作（按「未修 P0 且我方可做」排序）
 
-1. ~~**B4 剩余 · D10 按钮对比度**~~ ✅ **已完成**（原计划 `#c2440a` 实测 5.09:1 但色相 22°→19°、饱和 100%→90%，违反「只降明度不引入新色相」，实际落地为同色相的 `#c24700` / `#ad4000` 配对；迁移 106 处 + 59 页 `theme-color` + 3 处内联样式，并修回迁移自造的两处深蓝底退化）。
+1. ~~**B4 剩余 · D10 按钮对比度**~~ ✅ **已完成**（原计划 `#c2440a` 实测 5.09:1 但色相 22°→19°、饱和 100%→90%，违反「只降明度不引入新色相」，实际落地为同色相的 `#c24700` / `#ad4000` 配对；迁移 106 处 + 59 页 `theme-color`（方案 A 后已改回 `#e65300`）+ 3 处内联样式，并修回迁移自造的两处深蓝底退化）。
 2. ~~**B5 剩余**~~ ✅ **已完成**（指纹切片先行落地后补齐：128 个 asset 脚本 `defer` / 0 残留、10 张首屏图 `eager`+`fetchpriority="high"`、7 个 preload 补 `fetchpriority`、`product-detail-grouped` 补 preload、3 个 woff2 加指纹、删 `swiper-3.4.2` 1.9 MB）。唯一未做：**WebP/AVIF**（61 张位图）——无转换器且会破坏 `products.js` 单一数据源，属真人素材重导决策，见 §5-#18 与 `site-audit-report.md` §13。Aldrich 未删而是保留为**带注释的休眠 `@font-face`**（实测 `document.fonts` 只下载 Archivo + Source Sans 3，网络成本 0），要用它先在 DESIGN.md 明确角色。
 3. **B6**：`product-detail.html:230` 死 tab、321 处 `href="#"`、`compare-products` noindex、`SearchAction` 与 `robots.txt:30 Disallow: /*?q=` 自相矛盾、搜索不读 `?q=`、`product-detail-grouped.html` 0 内链、CSS 分层 93 处漏洞。
 4. **B7**：内容/实体/评价真实性 + brands/categories 双份分类收口（👤 需真人数据）。

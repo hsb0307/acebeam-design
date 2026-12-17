@@ -34,6 +34,25 @@ python -m http.server 8099 --bind 127.0.0.1   # 本地预览 http://127.0.0.1:80
 - 自定义属性里的 `url()` 以**消费它的样式表**为基准解析，不以 HTML 文档为基准 —— 用 `curl` 测内联 `--slide-bg: url('../img/…')` 会得到假 404（详见 `site-audit-report.md` §8.4）。
 - 约 1448 处资源引用**没有版本指纹**，改动 JS/CSS 后须先 `fetch(url,{cache:'reload'})` 再断言效果。
 
+## 技能路由（设计 / SEO / GEO）
+
+本机技能目录 `~/.office-raccoon/agent/skills/` 已装下列技能。按任务只选一个，不要同时套用多个。
+
+| 任务 | 技能 |
+| --- | --- |
+| 新建页面、整页视觉重构 | `hallmark`（`hallmark redesign <path>` 只换视觉与交互层，保留路由、文案、品牌、信息架构） |
+| 现有页面的审计 / 打磨 / 动效 / 可读性 / 无障碍 | `impeccable` |
+| 全站技术 SEO 体检 | `full-seo-audit`（编排 19 项子审计，出一份按优先级排序的报告） |
+| 单点 SEO 问题 | `meta-data-audit`、`canonical-tag-audit`、`schema-markup-audit`、`robots-txt-audit`、`sitemap-audit`、`llms-txt-audit`、`heading-structure-audit`、`image-seo-audit`、`internal-link-audit`、`external-link-audit`、`redirect-audit`、`pagination-audit`、`soft-404-audit`、`mixed-content-audit`、`open-graph-audit`、`core-web-vitals-audit`、`content-quality-audit`、`keyword-cannibalization-audit`、`site-architecture-audit` |
+| AI 搜索可见性（GEO / AEO） | `geo-audit`；专项用 `geo-crawlers`、`geo-llmstxt`、`geo-citability`、`geo-schema`、`geo-technical`、`geo-content` |
+
+使用纪律：
+
+- 技能只提供方法与检查清单，**不替代** 上面的 `tools/check-*.js` 门禁，也不替代浏览器实测。
+- 技能建议与 `DESIGN.md` 冲突时以 `DESIGN.md` 为准；与 `PRODUCT.md` 的事实冲突时以 `PRODUCT.md` 为准。
+- 不接受技能引入的新依赖、构建步骤或外链资源（违反「硬约束」）。
+- 技能产出里的示例数据一律按演示数据处理，不得写进 `assets/js/products.js`。
+
 ## Git
 
 - 仓库顶层目录是 `D:/study/doc`，不是本目录 —— 在这里 `git diff` 会混入兄弟项目的改动，路径要写全。

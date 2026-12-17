@@ -5,15 +5,24 @@
 
 /* ---------- 1. Design Tokens ---------- */
 :root {
-  /* ---------- 主橙（品牌色 #e65300 + 文字安全档 #c24700）----------
-     --ac-beacon 只用于图形/装饰/边框/焦点环（非文字，WCAG 1.4.11 要求 3:1，实测白底 3.75）。
-     任何承载文字的场景——橙字铺浅底、白字铺橙底——一律用 --ac-beacon-text。
-     依据：#e65300 白字 3.75:1，而按钮实算 13.12px/700 不构成 WCAG「大号字」（需 ≥18.66px 粗体
-     或 ≥24px），故 3.0 门槛不适用，必须走正文 4.5:1。#c24700 与 #e65300 同色相(22°)同饱和(100%)，
-     仅降明度 45%→38%，白字 5.01、铺 mist/soft 浅底 4.52+，全部达 AA。 */
-  --ac-beacon: #e65300;        /* 品牌主橙（图形专用） */
-  --ac-beacon-dark: #d04a00;   /* 主橙 hover（更深的对比度改善版） */
-  --ac-beacon-text: #c24700;   /* 文字版橙：AA 达标（白字 5.01 / 浅底橙字 4.52+） */
+  /* ---------- 主橙：方案 A（品牌原值 + 夜航蓝字）----------
+     2026-12-15 定为 A 方案：导航条与实体按钮保留 PANTONE 166 C 原值 #e65300，其上文字改用
+     PANTONE 296 C 夜航蓝 #051c2c —— 实测 4.63:1，过 AA 正文 4.5:1，且不牺牲品牌色。
+
+     三条铁律（破一条整条链路失效，改前先重算）：
+       1) 橙底要深蓝字，橙色必须停在 #e65300。压到 #cc4b00 深蓝字只剩 3.78、#c24700 只剩 3.47。
+       2) 橙底 hover 只能「提亮」到 --ac-beacon-hover。压暗：#d04a00 + 深蓝仅 3.86、叠 8% 黑仅 4.00。
+       3) 深蓝不能提亮：深蓝底上的橙字靠 #051c2c 才有 4.63，#0d2438 掉到 4.22。
+
+     分工：
+       --ac-beacon        橙底（配 --ac-navy 文字）/ 图形 / 边框 / 白底焦点环（3.75 ≥ 3）
+       --ac-beacon-hover  橙底 hover / active（配 --ac-navy 5.26）
+       --ac-beacon-text   仍需白字的橙底（白字 5.01）/ 白底橙字（5.01）/ 浅底橙字（4.52+），
+                          标签、状态 pill、选中态等非按钮控件继续用它 + 白字，视觉更沉稳 */
+  --ac-beacon: #e65300;        /* 品牌主橙 #e65300：橙底 + 深蓝字 4.63（A 方案主色） */
+  --ac-beacon-hover: #ef6014;  /* 橙底 hover：提亮档，深蓝字 5.26（压暗会跌破 4.5） */
+  --ac-beacon-dark: #d04a00;   /* 深橙档：只用于白底上的橙字（4.50（大号）/仅装饰） */
+  --ac-beacon-text: #c24700;   /* 白字专用橙（5.01）/ 浅底橙字（4.52+） */
   --ac-beacon-text-dark: #ad4000; /* 文字版橙的 hover/active（白字 5.98） */
   --ac-beacon-soft: #fff1e6;   /* 主橙浅底 */
   --ac-navy: #051c2c;          /* 通知栏/页脚深蓝 */
@@ -22,7 +31,11 @@
   --ac-ink: #1a2230;           /* 主文字：白底 15.96 */
   --ac-slate: #4f5866;         /* 次级文字：白底 7.19 / mist 6.35 / soft 6.50（原 #5c6b7f 仅 5.36 / 4.93 / 4.91） */
   --ac-mist: #f2f4f7;          /* 浅灰底：对白底 1.13。不可再加深——橙字铺它需 ≥4.5，#eef1f5 会掉到 4.42 */
-  --ac-line: #d5dbe3;          /* 边框：白底 1.39（原 #e3e7ee 仅 1.22，卡片轮廓不可辨） */
+  --ac-line: #d5dbe3;          /* 边框：白底 1.39（原 #e3e7ee 仅 1.22，卡片轮廓不可辨）。
+                                  只给装饰性轮廓（卡片 / 分隔线 / 表格线）：1.4.11 不强制装饰边框 3:1 */
+  /* 控件边界：输入框、下拉、数量步进器这类「必须被认成控件」的边框走 3:1，与 --ac-line 分家。
+     #8b95a3 = 满足 3:1 的最浅同色相蓝灰（白底 3.03 ✅）。原与 --ac-line 共用 1.39 属 1.4.11 不达标。 */
+  --ac-field-line: #8b95a3;
   --ac-white: #ffffff;         /* 页面底：原暖白 #fffdfb 与 CSS 里 49 处字面量 #fff 并存，三白同屏显脏 */
   --ac-gold: #ab7d08;          /* 星级：白底 3.70（图形门槛 3.0）、深蓝底 4.69 */
   /* 成功色当前无引用；警示红改为 #c93b3b —— 白字角标需 ≥4.5（原 #d64545 仅 4.38） */
@@ -240,12 +253,13 @@ img { max-width: 100%; height: auto; }
 
 /* ---------- 4. Main Header / Nav ---------- */
 .site-header {
-  /* 吸顶头铺品牌橙 + 深蓝字（橙底 4.63:1）。白字铺 #e65300 只有 3.75，不可用。
-     不加投影：亮橙贴白底自身已够分离，橙色晕染会在下方内容上留一圈脏边。 */
+  /* 方案 A：整条铺品牌橙原值 #e65300，导航文字改正航蓝 —— 4.63:1 达 AA 正文。
+     白字压品牌橙只有 3.75，不再使用。 */
   background: var(--ac-beacon);
   position: sticky;
   top: 0;
   z-index: 1030;
+  box-shadow: 0 3px 14px rgba(208, 74, 0, .28);
 }
 .site-header .navbar { padding-block: .6rem; }
 .site-header .navbar-brand {
@@ -293,6 +307,10 @@ img { max-width: 100%; height: auto; }
 }
 .site-header .navbar-nav .nav-link:hover::after,
 .site-header .navbar-nav .nav-link.active::after { transform: scaleX(1); }
+/* 橙底上不能用「文字变色」做 hover（#e65300 已是最亮可用档，压暗即跌破 4.5），
+   状态一终交给下划线位移；文字色保持不变。 */
+.site-header .navbar-nav .nav-link:hover,
+.site-header .navbar-nav .nav-link.active { color: var(--ac-navy); }
 
 /* 导航工具按钮（搜索/账户/购物车） */
 .nav-actions { display: flex; align-items: center; gap: .4rem; }
@@ -304,14 +322,16 @@ img { max-width: 100%; height: auto; }
   border: none; position: relative;
   transition: background .18s ease;
 }
-.nav-actions .icon-btn:hover { background: rgba(5, 28, 44, .12); }
+/* hover 用白叠层「提亮」底色：深蓝字对比反而升高；若改成黑叠层会压到 4.0 以下 */
+.nav-actions .icon-btn:hover { background: rgba(255, 255, 255, .22); }
 .nav-actions .icon-btn svg { width: 20px; height: 20px; }
 .nav-actions .cart-count {
   position: absolute; top: 2px; right: -2px;
   min-width: 17px; height: 17px; padding: 0 4px;
-  background: var(--ac-navy); color: #fff;
+  background: var(--ac-navy); color: var(--ac-white);
   font-size: .66rem; font-weight: 700; line-height: 17px;
   border-radius: 999px; text-align: center;
+  /* 橙条上原来的橙环会 1:1 消失，改用白环把角标从品牌橙底上「切」出来 */
   border: 1.5px solid var(--ac-white);
 }
 /* 导航内搜索框（桌面） */
@@ -360,7 +380,7 @@ img { max-width: 100%; height: auto; }
   padding: 0;
   overflow: hidden;
   background: #fff;
-  border-top: 4px solid var(--ac-navy);
+  border-top: 4px solid var(--ac-beacon);
   box-shadow: var(--shadow-md);
   z-index: 1040;
   display: none;
@@ -436,12 +456,12 @@ img { max-width: 100%; height: auto; }
   .site-header .mega-menu-grid { grid-template-columns: 1fr; }
 }
 
-/* ---------- 5. Page Title band（深蓝页头：内容页唯一的深色锚点） ----------
-   55 个内容页的页头只有 H1 / 描述 / 面包屑，整条铺夜航蓝，白底正文从下方接住。 */
+/* ---------- 5. Page Title band（浅色页头，对齐效果图） ---------- */
 .page-band {
-  background: var(--ac-navy);
-  color: var(--ac-white);
+  background: var(--ac-white);
+  color: var(--ac-ink);
   padding: 2rem 0 1.7rem;
+  border-bottom: 1px solid var(--ac-line);
 }
 .page-band .page-band-inner {
   display: flex; align-items: center; justify-content: space-between;
@@ -449,27 +469,22 @@ img { max-width: 100%; height: auto; }
 }
 .page-band .page-band-copy { flex: 1 1 460px; min-width: 0; }
 .page-band h1 {
-  color: var(--ac-white);
+  color: var(--ac-ink);
   font-size: clamp(1.5rem, 3vw, 2.2rem);
   font-weight: 800; letter-spacing: .01em;
   margin: 0;
 }
 .page-band .page-band-desc {
-  color: rgba(255, 255, 255, .78); max-width: 760px;
+  color: var(--ac-slate); max-width: 760px;
   margin: .5rem 0 0; font-size: .95rem;
 }
 /* 页头右侧内联面包屑（效果图中位于标题同一行、以竖线分隔） */
 .page-band .breadcrumb-inline {
   flex: none; margin: 0; padding-left: 1.4rem;
-  border-left: 1px solid rgba(255, 255, 255, .22);
+  border-left: 1px solid var(--ac-line);
   font-size: .82rem;
 }
 .page-band .breadcrumb-inline .breadcrumb { margin: 0; }
-/* 深蓝底上的链接必须用品牌橙（4.63），文字档 #c24700 压 navy 只有 3.47 */
-.page-band .breadcrumb-item a { color: var(--ac-beacon); }
-.page-band .breadcrumb-item a:hover { color: var(--ac-white); }
-.page-band .breadcrumb-item.active { color: var(--ac-white); }
-.page-band .breadcrumb-item + .breadcrumb-item::before { color: rgba(255, 255, 255, .5); }
 @media (max-width: 767.98px) {
   .page-band { padding: 1.5rem 0 1.3rem; }
   .page-band .breadcrumb-inline {
@@ -486,16 +501,18 @@ img { max-width: 100%; height: auto; }
 .breadcrumb-band .breadcrumb-item + .breadcrumb-item::before { color: #b6c0cc; }
 
 /* ---------- 7. Buttons ---------- */
+/* 主按钮 = 方案 A：品牌橙底 + 夜航蓝字（4.63）。hover 提亮到 --ac-beacon-hover（5.26），
+   不压暗：白字压橙只有 3.75，够不到 4.5；压暗橙又会让深蓝字跌破 4.5。 */
 .btn-accent {
-  --bs-btn-color: #fff;
-  --bs-btn-bg: var(--ac-beacon-text);
-  --bs-btn-border-color: var(--ac-beacon-text);
-  --bs-btn-hover-color: #fff;
-  --bs-btn-hover-bg: var(--ac-beacon-text-dark);
-  --bs-btn-hover-border-color: var(--ac-beacon-text-dark);
-  --bs-btn-active-color: #fff;
-  --bs-btn-active-bg: var(--ac-beacon-text-dark);
-  --bs-btn-active-border-color: var(--ac-beacon-text-dark);
+  --bs-btn-color: var(--ac-navy);
+  --bs-btn-bg: var(--ac-beacon);
+  --bs-btn-border-color: var(--ac-beacon);
+  --bs-btn-hover-color: var(--ac-navy);
+  --bs-btn-hover-bg: var(--ac-beacon-hover);
+  --bs-btn-hover-border-color: var(--ac-beacon-hover);
+  --bs-btn-active-color: var(--ac-navy);
+  --bs-btn-active-bg: var(--ac-beacon-hover);
+  --bs-btn-active-border-color: var(--ac-beacon-hover);
   font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: .08em;
@@ -503,14 +520,15 @@ img { max-width: 100%; height: auto; }
   border-radius: var(--btn-radius);
 }
 .btn-outline-accent {
+  /* 次按钮静止态：白底 + 文字档橙（5.01）；悬停填色时跟主按钮一致，避免同屏两种橙 */
   --bs-btn-color: var(--ac-beacon-text);
   --bs-btn-border-color: var(--ac-beacon-text);
-  --bs-btn-hover-color: #fff;
-  --bs-btn-hover-bg: var(--ac-beacon-text);
-  --bs-btn-hover-border-color: var(--ac-beacon-text);
-  --bs-btn-active-color: #fff;
-  --bs-btn-active-bg: var(--ac-beacon-text-dark);
-  --bs-btn-active-border-color: var(--ac-beacon-text-dark);
+  --bs-btn-hover-color: var(--ac-navy);
+  --bs-btn-hover-bg: var(--ac-beacon);
+  --bs-btn-hover-border-color: var(--ac-beacon);
+  --bs-btn-active-color: var(--ac-navy);
+  --bs-btn-active-bg: var(--ac-beacon-hover);
+  --bs-btn-active-border-color: var(--ac-beacon-hover);
   font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: .08em;
@@ -567,26 +585,24 @@ img { max-width: 100%; height: auto; }
   outline-offset: 2px;
   box-shadow: none;
 }
-/* 深色底上橙色环与底色分离度不足，改用白色描边；吸顶条是橙底，橙环同样不可见，改用深蓝描边。
-   两条都必须排在 .btn:focus-visible 之后：同特异性靠后加载才压得住它。 */
+/* 橙底按钮的焦点环不能再用橙（环压橙底 1:1）。浅色区换深蓝环（压白底 17.37）；
+   下面 .hero/.site-footer/.page-band 的规则特异性相同但更晚，深色区仍回落到白环。 */
+.btn-accent:focus-visible {
+  outline-color: var(--ac-navy);
+}
+/* 吸顶头整条铺品牌橙 #e65300，全局橙环压上去只有 1.00:1 —— 键盘用户完全看不见焦点。
+   改深蓝环：压橙底 4.63 ✅（≥3）。折叠面板底色更深（#c24700），深蓝环只剩 3.47，
+   故面板内改用白环（5.01），见 §20 媒体查询。品牌铭牌是深蓝块，白环 17.37 由下方
+   .navbar-brand:focus-visible 覆盖（特异性更高）。 */
+.site-header :focus-visible {
+  outline-color: var(--ac-navy);
+}
+/* 深色底上橙色环与底色分离度不足，改用暖白描边 */
 .hero :focus-visible,
 .site-footer :focus-visible,
 .page-band :focus-visible {
   outline-color: var(--ac-white);
 }
-.site-header :focus-visible { outline-color: var(--ac-navy); }
-/* Bootstrap 的 .nav-link:focus-visible{outline:0}、.navbar-toggler:focus{outline:0} 与本文件后面的
-   .form-control:focus{outline:none} 都是 (0,2,0)，压掉上面的实体环：导航项只剩淡蓝光晕，
-   搜索框/页脚订阅框在橙底、深蓝底上没有任何指示。 */
-.site-header .nav-link:focus-visible,
-.site-header .navbar-toggler:focus-visible,
-.site-header .form-control:focus-visible,
-.site-footer .form-control:focus-visible {
-  outline: 3px solid var(--ac-navy);
-  outline-offset: 2px;
-  box-shadow: none;
-}
-.site-footer .form-control:focus-visible { outline-color: var(--ac-white); }
 
 /* ---------- 8. Badges & Tags ---------- */
 /* 白字角标：底色必须是文字版橙 / 达标红 / 达标紫（原 #8b5cf6 白字仅 4.23） */
@@ -944,7 +960,7 @@ img { max-width: 100%; height: auto; }
 .form-control,
 .form-select {
   width: 100%;
-  border: 1px solid var(--ac-line);
+  border: 1px solid var(--ac-field-line);   /* 3.03:1，控件边界门槛 3:1（见 :root） */
   border-radius: var(--radius-sm);
   background: #fff;
   padding: .55rem .75rem;
@@ -952,7 +968,8 @@ img { max-width: 100%; height: auto; }
   color: var(--ac-ink);
   transition: border-color .15s ease, box-shadow .15s ease;
 }
-.form-control::placeholder { color: #9aa5b5; }
+/* 占位符是文字，走正文 4.5：原 #9aa5b5 白底仅 2.49。改为与导航搜索框同一支蓝灰 #6b7684（白底 4.62 ✅） */
+.form-control::placeholder { color: #6b7684; }
 .form-control:focus,
 .form-select:focus {
   outline: none;
@@ -1272,16 +1289,27 @@ button.link-strong {
 }
 @media (max-width: 991.98px) {
   .site-header .navbar-collapse {
-    background: var(--ac-beacon);
+    background: var(--ac-beacon-text);
     margin: .6rem -0.75rem -0.6rem;
     padding: .6rem 1rem 1rem;
     border-radius: 0 0 var(--radius) var(--radius);
   }
-  .site-header .navbar-nav .nav-link { padding-block: .7rem; border-bottom: 1px solid rgba(5, 28, 44, .14); }
+  /* 面板底色是「文字档橙」#c24700，桌面端的深蓝字压上去只有 3.47（AA 正文需 4.5），必须反白：
+     白字 #c24700 = 5.01 ✅。连同 hover/active 一起覆盖，否则 306-309 行的深蓝 hover 会漏回来。 */
+  .site-header .navbar-nav .nav-link,
+  .site-header .navbar-nav .nav-link:hover,
+  .site-header .navbar-nav .nav-link.active { color: var(--ac-white); padding-block: .7rem; border-bottom: 1px solid rgba(255,255,255,.12); }
   .site-header .navbar-nav .nav-link::after { display: none; }
-  /* 汉堡图标在 59 页 HTML 里写死 stroke="#fff"（属性优先级最低，CSS 可覆盖） */
-  .site-header .navbar-toggler { border-color: rgba(5, 28, 44, .35); }
-  .site-header .navbar-toggler svg { stroke: var(--ac-navy); }
+  /* 图标按钮同样反白（原深蓝压 #c24700 只有 3.47，图形门槛 3:1 也只剩临界限）。
+     hover 叠层跟着反过来：桌面端用「白 22% 提亮」是为了抬深蓝字的对比，
+     这里白字叠白会让它掉到 3.51，改叠深蓝 18% 压暗 → 6.54 ✅ */
+  .nav-actions .icon-btn { color: var(--ac-white); }
+  .nav-actions .icon-btn:hover { background: rgba(5, 28, 44, .18); }
+  /* 面板内焦点环：深蓝环压 #c24700 只 3.47，所以贴在深橙上的一级导航与图标按钮改白环（5.01）。
+     只限定到这两种元素 —— 面板里的 mega 菜单 / 下拉是白底，白环在白底上 1:1 等于没有，
+     它们继续用 §7 的深蓝环（白底 17.37）。 */
+  .site-header .navbar-collapse > .navbar-nav > .nav-item > .nav-link:focus-visible,
+  .site-header .navbar-collapse .nav-actions .icon-btn:focus-visible { outline-color: var(--ac-white); }
   /* 移动端：搜索框与账户/购物车图标改为整行排布，保留站内搜索能力 */
   .site-header .navbar-collapse > .d-flex {
     flex-direction: column; align-items: stretch;
@@ -1342,7 +1370,7 @@ button.link-strong {
    ============================================================ */
 .qty-control {
   display: inline-flex; align-items: stretch;
-  border: 1px solid var(--ac-line);
+  border: 1px solid var(--ac-field-line);   /* 控件边界 3:1，同输入框 */
   border-radius: var(--radius-sm);
   background: #fff;
   overflow: hidden;

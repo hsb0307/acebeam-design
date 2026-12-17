@@ -14,6 +14,7 @@ colors:
   slate: "#4f5866"
   mist: "#f2f4f7"
   line: "#d5dbe3"
+  field-line: "#8b95a3"
   page-white: "#ffffff"
   signal-gold: "#ab7d08"
   star-off: "#7d8896"
@@ -102,21 +103,22 @@ components:
 一句话性格：**货架是白与浅灰的，光是一支橙色的，夜是一片深蓝的**。来源 `assets/css/common.css :root`（`--ac-*`，全部实测值；不得绕开变量硬编码）。
 
 ### Primary
-- **信标橙 Beacon Orange** (`#e65300`，`--ac-beacon`)：**图形档**——眉标横杠、下划线、焦点环、渐变辉光、深色底（夜航蓝）上的橙字与橙图标；2026-12-05 起也是吸顶条与页头标题带面包屑链接的底/字色（橙底配夜航蓝字 4.63:1，压夜航蓝 4.63:1）。白底 3.75:1，非文字元素只需 3:1（WCAG 1.4.11）✅。
-- **信标橙·文字档** (`#c24700`，`--ac-beacon-text`)：**任何承载文字的场景一律用它**——橙字铺浅底（白底 5.01、mist 4.54、soft 4.52）与白字铺橙底（btn-accent、分页、步骤条、角标、skip-link、回到顶部）。与品牌橙**同色相 22°、同饱和 100%**，只把明度从 45% 压到 38%，肉眼仍是同一支橙。**吸顶导航不用它**（2026-12-05）：吸顶条铺 `--ac-beacon`，其上的字改夜航蓝而非白字压深橙。
+- **信标橙 Beacon Orange** (`#e65300`，`--ac-beacon`)：**图形档**——眉标横杠、下划线、焦点环、渐变辉光、深色底（夜航蓝）上的橙字与橙图标。白底 3.75:1，非文字元素只需 3:1（WCAG 1.4.11）✅。
+- **信标橙·文字档** (`#c24700`，`--ac-beacon-text`)：**任何承载文字的场景一律用它**——橙字铺浅底（白底 5.01、mist 4.54、soft 4.52）与白字铺橙底（吸顶导航、btn-accent、active 导航态、分页、步骤条、角标、skip-link、回到顶部）。与品牌橙**同色相 22°、同饱和 100%**，只把明度从 45% 压到 38%，肉眼仍是同一支橙。
 - **信标橙·文字档深** (`#ad4000`，`--ac-beacon-text-dark`)：文字档表面的 hover/active（白字 5.98）与链接 hover（浅底 5.98）。规则：hover 必须比常态**更深**，否则「悬停点亮」的视觉语言反转。
 - **信标橙·深** (`#d04a00`，`--ac-beacon-dark`)：仅保留给**大号数字**（PDP 售价 27.2px/900、评分 41.6px/900）——WCAG 大号字门槛 3.0，白底 4.50 ✅。
 - **信标橙·浅底** (`#fff1e6`)：强调浅色投影面——下拉项 hover、列表 hover、手风琴展开、加号按钮 hover。
 
 ### Secondary
-- **夜航蓝 Night Watch Navy** (`#051c2c`)：通知栏、页脚、技术带、评论带、分销横幅底色；品牌铭牌通栏色块；购物车角标、done 步骤、view-switch active；**55 页页头标题带 `.page-band` 与联系页地图卡**（2026-12-05 起，白字 H1 + 78% 白描述 + `#e65300` 面包屑链接）。深色叙事区。橙底（吸顶条）上的文字与焦点环也用它（4.63:1）。
+- **夜航蓝 Night Watch Navy** (`#051c2c`)：通知栏、页脚、技术带、评论带、分销横幅底色；品牌铭牌通栏色块；购物车角标、done 步骤、view-switch active。深色叙事区。
 - **夜航蓝·次级** (`#0d2438`) / **hover** (`#12293f`)：深蓝区渐变过渡与 hover 档。
 
 ### Neutral
 - **墨 Ink** (`#1a2230`)：主文字、标题、价格。非纯黑（禁止 `#000`）。白底 15.96:1。
 - **石板灰 Slate** (`#4f5866`)：次级文字。**彩色底上一律禁用灰字**，改用底色同系深色。白底 7.19:1 / mist 6.35:1 / soft 6.50:1（原 `#5c6b7f` 为 5.36 / 4.93 / 4.91，2026-12-05 去蓝提深）。
 - **雾灰 Mist** (`#f2f4f7`)：浅灰分区底、面包屑带、qty 数值内凹底。对白底 1.13:1。**不可再加深**——橙字铺它需 ≥4.5，`#eef1f5` 会掉到 4.42。
-- **线灰 Line** (`#d5dbe3`)：全部 1px 边框与分隔线。对白底 1.39:1（原 `#e3e7ee` 仅 1.22，卡片轮廓不可辨；2026-12-05 提深）。
+- **线灰 Line** (`#d5dbe3`)：**装饰性** 1px 边框与分隔线（卡片轮廓、表格线、区块分隔）。对白底 1.39:1（原 `#e3e7ee` 仅 1.22，卡片轮廓不可辨；2026-12-05 提深）。WCAG 1.4.11 对纯装饰不强制 3:1。
+- **控件边界 Field Line** (`#8b95a3`，`--ac-field-line`)：**输入框 / 下拉 / 数量步进器**等「必须被认成控件」的边框。白底 **3.03:1** ✅（1.4.11 要求 3:1）。与线灰分家的理由：2026-12-17 实算发现 `.form-control` 沿用 `--ac-line` 只有 1.39:1，属不达标；取满足 3:1 的最浅同色相蓝灰，观感仍接近原来的细线。
 - **页面白 Page White** (`#ffffff`)：页面地面。2026-12-05 起由暖白 `#fffdfb` 改为纯白 —— 原因是 CSS 里已有 49 处字面量 `#fff` 作背景，暖白 / 纯白 / 冷灰三白同屏显脏；**「禁止纯 `#fff` 作大面底色」的旧规则已废止**，全站统一纯白。
 
 ### 功能色（受限使用）
@@ -128,7 +130,7 @@ components:
 ### Named Rules
 **The One Beam Rule（单光束规则）。** 全站唯一 accent（旧档原文）+ 每屏只允许一个主要橙色焦点区：吸顶橙条之外，页面主体的橙必须克制为 CTA/角标/链接级点缀；深蓝区允许 radial 信标辉光；技术带的左橙右蓝线性渐变是 2026-11-08 效果图批次批准的第二处合法渐变（文字必须落纯蓝侧，见 Components）。第二强调色永远不存在。
 
-**The Contrast Ledger Rule（对比度台账规则）。** 任何新增或修改的颜色 token，必须在 `:root` 注释里写明对白底/相邻底色的 WCAG 对比度结论。**对比度契约**：文字（含橙底白字与浅底橙字）走 `--ac-beacon-text` `#c24700`，白底 5.01:1 / 浅底 ≥4.52:1，全部达 AA 正文 4.5；非文字的橙（横杠、下划线、焦点环、辉光）留在 `--ac-beacon` `#e65300`，白底 3.75:1 满足 1.4.11 的 3:1。历史教训：曾以「700 字重 + .82rem 属大号粗体」自我豁免 3.75:1，但 WCAG 大号字门槛是 **≥18.66px 粗体或 ≥24px**，`.82rem`=13.12px 不构成大号字——该豁免注释已从 `common.css` 删除。深色夜航蓝带上的橙字**必须留在 `#e65300`**（压 navy 4.66 ✅；`#c24700` 只有 3.47 ❌），新增深蓝带时记得为 `.eyebrow` 这类通用规则写覆盖；**照片暗色遮罩上的橙字同理**（`.cat-tile-overlay` 的 `rgba(5,28,44,…)` 渐变本质就是 navy 遮罩）。现存四处覆盖：`.review-band .section-head .eyebrow`、`.tech-band .eyebrow`、`.feature-stats .stat strong`、`.cat-tile-cta`（`home.css`，曾被一刀切迁移成 `#c24700` 退到 3.47 后回滚）。**`<meta name="theme-color">` 不属于对比度契约**（它不承载文字），它的唯一口径是**等于用户滚动时实际贴在浏览器工具条下的那条 chrome**：本页 `topbar` 是 navy 但只在 38px 处存在、滚动即消失，吸顶 `.site-header` 的 computed background 是 `--ac-beacon` `#e65300`，所以 59 页写 `#e65300`（2026-12-05 随吸顶条由 `#c24700` 同步改来）。改头部底色时必须同步改它，否则工具条与吸顶条之间会出现橙色接缝。**橙底上的深色字是台账里唯一的「反例」**：吸顶条的导航项、图标、购物车角标用夜航蓝压 `#e65300`（4.63 ✅），因为白字压 `#e65300` 只有 3.75、`#c24700` 字又与底同色相糊在一起。
+**The Contrast Ledger Rule（对比度台账规则）。** 任何新增或修改的颜色 token，必须在 `:root` 注释里写明对白底/相邻底色的 WCAG 对比度结论。**对比度契约**：文字（含橙底白字与浅底橙字）走 `--ac-beacon-text` `#c24700`，白底 5.01:1 / 浅底 ≥4.52:1，全部达 AA 正文 4.5；非文字的橙（横杠、下划线、焦点环、辉光）留在 `--ac-beacon` `#e65300`，白底 3.75:1 满足 1.4.11 的 3:1。历史教训：曾以「700 字重 + .82rem 属大号粗体」自我豁免 3.75:1，但 WCAG 大号字门槛是 **≥18.66px 粗体或 ≥24px**，`.82rem`=13.12px 不构成大号字——该豁免注释已从 `common.css` 删除。深色夜航蓝带上的橙字**必须留在 `#e65300`**（压 navy 4.66 ✅；`#c24700` 只有 3.47 ❌），新增深蓝带时记得为 `.eyebrow` 这类通用规则写覆盖；**照片暗色遮罩上的橙字同理**（`.cat-tile-overlay` 的 `rgba(5,28,44,…)` 渐变本质就是 navy 遮罩）。现存四处覆盖：`.review-band .section-head .eyebrow`、`.tech-band .eyebrow`、`.feature-stats .stat strong`、`.cat-tile-cta`（`home.css`，曾被一刀切迁移成 `#c24700` 退到 3.47 后回滚）。**`<meta name="theme-color">` 不属于对比度契约**（它不承载文字，浏览器会按亮度自行挑深/浅色 chrome 图标），它的唯一口径是**等于用户滚动时实际贴在浏览器工具条下的那条 chrome**：本页 `topbar` 是 navy 但只在 38px 处存在、滚动即消失，吸顶 `.site-header` 的 computed background 是 `--ac-beacon` `#e65300`（方案 A，2026-12-15 起），所以 59 页写 `#e65300`。改头部底色时必须同步改它，否则工具条与吸顶条之间会出现橙色接缝 —— 2026-12-17 实测过一次反面案例：头改 `#e65300` 而 meta 留 `#c24700`，两条橙之间只差 **1.34:1**，既不同色、也不是有意对比，读作一条脏边。
 
 **半透明层与罩层台账（2026-11-08 实测增补）。** 罩层/辉光的 alpha 不是 token（豁免见 D11），但对比度结论仍归台账管辖：
 
@@ -185,7 +187,7 @@ Bootstrap 5 栅格之上的宽场布局：标准容器阶梯（540/720/960/1140/
 ### Shadow Vocabulary
 - **shadow-sm**（`0 2px 10px rgba(5,28,44,.06)`）：轻微浮起，备用档。
 - **shadow-md**（`0 8px 28px rgba(5,28,44,.10)`）：卡片 hover、下拉菜单、回到顶部。
-- ~~**header glow**（`0 3px 14px rgba(208,74,0,.28)`）~~ **已停用（2026-12-05）**：吸顶条改铺 `#e65300` 后不再加投影——亮橙贴白底自身已够分离，橙色晕染会在下方内容上留一圈脏边。阴影词表现为三档（sm / md / badge micro）。
+- **header glow**（`0 3px 14px rgba(208,74,0,.28)`）：吸顶橙条专属投影，影子带橙——光下的影子。
 - **badge micro**（`0 2px 8px rgba(5,28,44,.2)`）：商品角标专属微投影。
 
 ### Named Rules
@@ -205,7 +207,7 @@ Bootstrap 5 栅格之上的宽场布局：标准容器阶梯（540/720/960/1140/
 - **Outline（btn-outline-accent）:** 白底橙字橙框（`--ac-beacon-text`，浅底 5.01）；hover 文字版橙底白字反转。
 - **Navy（btn-navy）:** 深蓝底白字；hover `#0d2438`。
 - **Qty 步进按钮:** 44×48px，+/− 伪元素画等粗笔画（光学校正），hover 橙浅底，focus 内嵌 2px 橙环。
-- **Focus:** 全局 `:focus-visible` **3px 实色**信标橙外环 + 2px offset（半透明 .45 环对浅底仅约 1.9:1，不达 WCAG 1.4.11，故用实色）；`.hero`/`.site-footer`/`.page-band` 换白环；`.site-header` 换夜航蓝环（橙底上橙环不可见，2026-12-05）。`.btn` 上的焦点用同特异性 `.btn:focus-visible` 覆写 Bootstrap 的 `outline:0`（D4 已闭环）。
+- **Focus:** 全局 `:focus-visible` **3px 实色**信标橙外环 + 2px offset（半透明 .45 环对浅底仅约 1.9:1，不达 WCAG 1.4.11，故用实色）；`.hero`/`.site-footer`/`.page-band` 换白环。`.btn` 上的焦点用同特异性 `.btn:focus-visible` 覆写 Bootstrap 的 `outline:0`（D4 已闭环）。
 - **尺寸体系:** 三档一律走 `--bs-btn-*` 变量：默认档挂在 `.btn-accent:not(.btn-sm, .btn-lg)`（特异性 0,2,0，压得住基础 `.btn`），`.btn-sm`/`.btn-lg` 各自显式覆写——不要用 `:where()`，其 0,0,0 会被基础 `.btn` 反压（D6 已闭环）。
 
 ### Badges / Tags
@@ -225,13 +227,11 @@ Bootstrap 5 栅格之上的宽场布局：标准容器阶梯（540/720/960/1140/
 - **表单焦点范式:** 边框转橙 + 3px 14% 橙光晕（qty-control 模式）。
 
 ### Navigation
-- **Style:** 吸顶整条 `--ac-beacon` `#e65300`（2026-12-05 起，此前为文字版橙 `#c24700` 铺白字），无投影；品牌铭牌为通栏深蓝色块（负 margin 顶天立地贯穿橙条，高≈59px，无圆角——不是贴纸）。导航项 Archivo 600 .8rem 大写 +.1em **夜航蓝字**（压橙 4.63:1，hover 不变色），hover/active 底部 2px 夜航蓝杠 scaleX 展开。搜索/账户/购物车图标与汉堡按钮同为夜航蓝；购物车角标深蓝底白字白边。
-- **橙条上的强制规则:** 吸顶条内**禁止白字**（压 `#e65300` 仅 3.75）与**禁止 `#c24700` 字**（与底同色相，3.0 出头）。Bootstrap 自带的 `.nav-link:focus-visible`/`.navbar-toggler:focus`/`.form-control:focus` 会把实体焦点环压成 `outline:0`，故用 `.site-header .nav-link:focus-visible` 等三条 (0,3,0) 规则恢复 3px 夜航蓝环。
-- **页头标题带 `.page-band`（55 页，2026-12-05）:** 夜航蓝底，白字 H1 + 78% 白描述，右侧面包屑以 1px 22% 白竖线分隔；面包屑链接 `#e65300`（压夜航蓝 4.63）、当前页白字、分隔符 50% 白。它是内容页唯一的深色锚点——上下分别为橙吸顶条与白色主体，形成「蓝-橙-蓝」三段式页头。例外：`index.html` 无此带（首屏即 hero），`404.html` 无此带，`product-detail.html` 用雾灰 `.breadcrumb-band`。
+- **Style:** 吸顶整条信标橙；品牌铭牌为通栏深蓝色块（负 margin 顶天立地贯穿橙条，高≈59px，无圆角——不是贴纸）。导航项 Archivo 600 .8rem 大写 +.1em 白字，hover/active 底部 2px 白杠 scaleX 展开。
 - **Dropdown:** 白底 10px 圆角 + shadow-md；项 hover 橙浅底橙字。
 - **Mobile:** ≤991px 折叠为橙底手风琴面板，搜索框整行，工具钮右对齐。
 - **8 项一级导航（2026-11-20）**：`All Products · New · Warehouse · Holiday · Technology · Reviews · EXPLORE · Affiliate`。项数从 6 增到 8 后，未压缩尺寸（.8rem/.5rem padding + 220px 搜索框）在容器 1320px 内放不下，故按容器阶梯分三档压缩，全部实测「购物车角标不出容器」：992–1199（.68rem/.24rem、搜索 100→112px、brand img 24px）、1200–1399（.7rem/.38rem、搜索 145px）、1400–1579（.72rem/.44rem、搜索 165px——容器仍是 1320，未压缩会溢出 111px）；≥1580 容器升到 1560px 才回到未压缩尺寸。
-- **All Products mega menu（自研 DOM，非复用线上 ec-category-menu）**：`.nav-item-mega > .mega-menu`，白底 + 顶部 4px 夜航蓝 + shadow-md，宽 `min(660px, 100vw-2rem)`；头部一行 `SHOP BY CATEGORY` + `VIEW ALL PRODUCTS →`，下接 2×4 网格，8 项走「序号 01–08 / 大写标签 / 右侧箭头」三栏。**展开三态**：`:hover`、`:focus-within`（键盘 Tab 进面板不塌）、`.mega-menu.show`（Bootstrap 把 `.show` 加在菜单元素上，不是 `<li>` —— 只写 `.nav-item-mega.show > .mega-menu` 永远不命中，触屏点击展不开）。≤991.98px 面板改为静态单列白卡，靠 `.show` 展开。
+- **All Products mega menu（自研 DOM，非复用线上 ec-category-menu）**：`.nav-item-mega > .mega-menu`，白底 + 顶部 4px 信标橙 + shadow-md，宽 `min(660px, 100vw-2rem)`；头部一行 `SHOP BY CATEGORY` + `VIEW ALL PRODUCTS →`，下接 2×4 网格，8 项走「序号 01–08 / 大写标签 / 右侧箭头」三栏。**展开三态**：`:hover`、`:focus-within`（键盘 Tab 进面板不塌）、`.mega-menu.show`（Bootstrap 把 `.show` 加在菜单元素上，不是 `<li>` —— 只写 `.nav-item-mega.show > .mega-menu` 永远不命中，触屏点击展不开）。≤991.98px 面板改为静态单列白卡，靠 `.show` 展开。
 
 ### 分类浏览（左右两栏，2026-11-20）
 
@@ -356,13 +356,14 @@ Bootstrap 5 栅格之上的宽场布局：标准容器阶梯（540/720/960/1140/
 | **D6** | ~~`.btn-accent` 直接写 padding/font-size，压掉 `.btn-sm/.btn-lg`~~ **已修（B4）**：字面量改为 `:not(.btn-sm,.btn-lg)` 默认档 + 显式 sm/lg 档，实测三档高度 11.84 / 13.12 / 16px，`.btn-lg` padding `12.8px 32px` | `common.css` §7 | ~~按钮尺寸体系失效~~（已闭环） |
 | **D7** | ~~320 处 `href="#"` 死锚点~~ **已修（B6/B7）**：全站 **0 处**。`back-in-stock.html` 的 3 个移除控件改成 `<button>`；`search.html` 的 4 个价格分面改指 `#results`（JS 仍 `preventDefault()`），不再有跳顶风险。其余改指真实页面或直接删除（博客归档 `<a>`→`<span>`、`my-product-reviews.html` 的 3 个假 Edit）。死链扫描 problems none | 死链脚本 + grep | ~~EN 切换器/All News/博客 Read More 点了没反应~~（已闭环，约定见 Interaction Contracts） |
 | **D8** | ~~卡片阵列同构（分类/品牌/新品页），缺分组节奏~~ **部分收口（B8）**：`categories.html` 的 `.hub-grid` 与 `brands.html` 的 `.brand-grid` 在 ≥992px 改用显式 3 列，首张（`.hub-tile-lg` / `.brand-card-lg`，旗舰系列）跨两列（8+1=9 格 = 3 整行无空洞）；品牌旗舰卡改横排（图左文右）。窄屏维持 auto-fit 单列堆叠，不做跨度。**残留**：`new-products.html` 商品栅格仍与列表页同构（商品卡是标准化组件，刻意不破） | `categories.css`、`content.css`、`categories.html`、`brands.html` | 分类/系列页有"主角—配角"层次 |
-| **D10** | ~~`.btn-accent` 白字压 `#e65300` 实算 3.75:1，未达 AA 正文 4.5~~ **已修（B4 续）**：新增 `--ac-beacon-text` `#c24700`（同色相 22°/同饱和 100%，明度 45%→38%）与 `--ac-beacon-text-dark` `#ad4000`，把 106 处「承载文字的橙」（CSS 103 + HTML 内联 3）全部迁过去（`common.css:12-19` 注释已改写，自我豁免注释删除）。浏览器实测 59 页 3,180 个可见文字节点：AA 未达标仅剩 1 处——分页 `‹` 禁用箭头（WCAG 1.4.3 非活动控件豁免）；吸顶头/按钮/active 态/眉标实测 5.01:1（吸顶头与 active 态已于 2026-12-05 改为 `#e65300` 底 + 夜航蓝字 4.63:1，仍达 AA）。深蓝带反向问题同步收口：`.review-band .eyebrow`、`.feature-stats .stat strong` 保留 `#e65300`（4.66），59 页 `theme-color` 跟随吸顶条 computed background（先 `#c24700`，2026-12-05 起 `#e65300`；非对比度理由，见 Contrast Ledger Rule 末段） | `common.css:12-19`、`:311-345`、`home.css` §Review band、`product-detail.css:193` + 浏览器 `getComputedStyle` 全站点名 | ~~全站 ~50 个主 CTA 不达标~~（已闭环） |
+| **D10** | ~~`.btn-accent` 白字压 `#e65300` 实算 3.75:1，未达 AA 正文 4.5~~ **已修（B4 续）**：新增 `--ac-beacon-text` `#c24700`（同色相 22°/同饱和 100%，明度 45%→38%）与 `--ac-beacon-text-dark` `#ad4000`，把 106 处「承载文字的橙」（CSS 103 + HTML 内联 3）全部迁过去（`common.css:12-19` 注释已改写，自我豁免注释删除）。浏览器实测 59 页 3,180 个可见文字节点：AA 未达标仅剩 1 处——分页 `‹` 禁用箭头（WCAG 1.4.3 非活动控件豁免）；吸顶头/按钮/active 态/眉标实测 5.01:1。深蓝带反向问题同步收口：`.review-band .eyebrow`、`.feature-stats .stat strong` 保留 `#e65300`（4.66），59 页 `theme-color` 改 `#c24700`（跟随吸顶条 computed background，非对比度理由，见 Contrast Ledger Rule 末段；**方案 A 后已改回 `#e65300`**） | `common.css:12-19`、`:311-345`、`home.css` §Review band、`product-detail.css:193` + 浏览器 `getComputedStyle` 全站点名 | ~~全站 ~50 个主 CTA 不达标~~（已闭环） |
 | **D9** | ~~`.reveal` 逐节 fade-up 与 Motion 法则（只允许一次编排入场）冲突~~ **已修（B7）**：删除 `common.css` 的 `.reveal` 规则与 `main.js` 第 14 节 IntersectionObserver，59 页 HTML 的 `reveal` 类全部移除（grep 0 命中），不回退 reduced-motion 保护 | 全站 HTML + `common.css` + `main.js` | ~~滚动时整页逐节淡入的模板感~~（已闭环） |
 | **D11** | Hallmark 规则 48（颜色字面量须入 token）对 **rgba alpha 字面量豁免**：罩层/辉光/半透明边的 alpha 是局部构图参数，全局 token 化会把每个罩层变成全站 token；对比度结论已入 Colors 台账表。组件内部 `#fff` 白底/白字属既有豁免（「组件内部白底除外」条款）。豁免在案，sloplint 持续报 FAIL 属预期 | `common.css` / `home.css` 全文 + `.hallmark/after/sloplint-after.txt` | 无功能影响；防止下一轮审计把豁免当缺陷误修 |
 | **D12** | Hallmark 规则 49a（长可点标签应 nowrap）对 **FAQ 手风琴 6 条长问题豁免**：320px 档 nowrap 会裁切问题文本，换行是有意行为；溢出扫描 0 命中 | `index.html` FAQ + sloplint WARN 49 | 无；长问题完整可读优先于单行 |
 | **D13** | 首页三张配图 `hero-stage-01.webp` / `hero-night-03.webp` / `tech-exploded.webp` 为 **AI 生成占位图**，待客户原图替换（改原图后 ffmpeg 重出 WebP，流程见 AGENTS.md）；`proud.webp` 已退出首页可见区域，仅 og/twitter meta 引用 | `index.html` hero/tech + `.hallmark/after/` 截图 | 上线前必须换真实产品图；占位图不得当真实产品证据 |
 | **D14** | Hallmark 规则 62（静止隐藏依赖脚本）与 20（无 Hallmark stamp）误报豁免：`.hero-caption` 的 `opacity:0` 作用域是 `.swiper-horizontal`（Swiper 初始化才添加的类），禁 JS 时规则不生效、文字依然可见；`.back-to-top` 是渐进增强控件而非内容；`fonts.css` 是项目自有字体声明、非 Hallmark 构建产物，无 stamp 属预期 | `home.css:76`、`common.css` back-to-top、`assets/fonts/fonts.css` | 无；禁 JS 场景已实测内容可见 |
 
+| **D15** | ~~移动端（≤991.98px）折叠导航深蓝字压面板底色 `#c24700` 仅 **3.47:1**~~ **已修（2026-12-17）**：面板内 `.nav-link`（含 hover/active）与 `.nav-actions .icon-btn` 反白（白字铺 `#c24700` = 5.01）；同批修复吸顶头键盘焦点环（橙环压橙底 1.00 → 深蓝环 4.63，面板内白环 5.01）、控件边界 `--ac-field-line` 1.39 → 3.03、占位符 2.49 → 4.62 | `common.css` §4 / §7 / §20 媒体查询 | ~~手机端一级导航不可读~~（已闭环） |
 ## Decisions（人类/品牌级决定，改动前必读）
 
 | 决定 | 结论 | 理由 |
@@ -371,7 +372,7 @@ Bootstrap 5 栅格之上的宽场布局：标准容器阶梯（540/720/960/1140/
 | **品牌成立年份** | 全站统一 **2014**；工厂/公司起点 2009 只在 about-us 叙述中出现 | `acebeam.com/aboutus`、Wikipedia、IWA 展台资料一致：公司 2009 年成立、品牌 2014 年创立。此前页脚写 2013 无任何来源支撑，59 页已改 2014；`about-us.html` 的 `foundingDate:"2014"` 与正文本就一致。 |
 | **目录总数口径** | `all-products.html` 的 `of N results` = 侧栏 `All Products (M)` = **107** = 该页 8 个互斥分类分面之和；`check-data-source.js` 断言 `N ≥ 每个分面` 且 `N == M`。**B6 补充**：107 这个分母保留，同页的**9 页假分页删除**，标题句改为「Showing **12** of 107 lights」 | 107 是**可推导**的（36+26+7+9+5+4+12+8），且 `categories.html` 的 8 个 hub-count 是同一多重集合、同样合计 107。`US Warehouse (26)` 是可重叠的库存筛选，不计入总和。**为什么不改回 12**：那会让「Showing 12 of 12」与同页侧栏 `(107)` 直接打架；真正不可信的是「点了没反应的分页」，删它即可，翻页交给后端。`.pagination` CSS 有意保留，供下游主题复用。 |
 | **分类页/品牌页的分面计数** | 分面计数是**同一维度的切片声明**，可重叠者（`US Warehouse`）不计入总数；`categories.html` 与 `all-products.html` 已实测为同一多重集合、合计 107 | **两处自我更正**：① 原「107/121/36/15 四方矛盾」是过度归纳——`products.js` 的 18 条只是 demo 精选子集，与对外目录规模不同口径，我当时把总数改成 18 反而制造了同页矛盾（总数比某个分面还小），已回退为可推导的 107。② 但 `brands.html` 与 `categories.html` 在**同名切片**上确实互相打架（EDC 37 vs 36、LEP 10 vs 5、High Power 10 vs 9、Headlamps 8 vs 7、Dive 2 vs 4、Accessories 24 vs 20），且该页把产品**系列**当作品牌列出（"Tactical Series"）——属 IA + 内容问题，需要真实目录数据，见 site-audit-report §10。**已解（2026-10-31）**：`brands.html` 的 6 个同名切片已对齐 `categories.html`（Tactical 26 / EDC 36 / LEP 5 / LED Headlamps 7 / High Power 9 / Dive 4），剩余两格 Rail-Mounted 4 + Accessories 16 = 20，正好对应 categories 的 Batteries & Chargers 8 + Mounts & Accessories 12，两页合计均为 **107**。`tools/check-data-source.js` 已加断言（同名切片计数相等 + 两页总数相等），负向测试已验证会报错。 |
-| **效果图鲜橙导航/按钮（`#e65300` 白字）** | **导航已拍板（2026-12-05）：吸顶条铺 `#e65300` + 夜航蓝字 4.63:1，AA 达标**；按钮维持 `#c24700` 白字；59 页 `theme-color` 同步 `#e65300` | 2026-11-08 效果图用鲜橙 `#e65300`，白字实测 3.75:1 < AA 正文 4.5。原方案「深字」即当前实现：换字色而非换底色，既得效果图的鲜橙观感又不破 AA；「加大字号到 ≥24px」路线未采用。**按钮未跟着改**：117 处按钮是 `#c24700` 白字，属 D10 的修复成果，改鲜橙需另行评估（同样得换深字）。同批（B）：55 页 `.page-band` 由白底改夜航蓝底白字；先前「`.page-band` 白环在白底不可见」的备注随之失效，白环重新生效。 |
+| **效果图鲜橙导航/按钮（`#e65300` 白字）** | **待客户拍板**；现状保持 `#c24700` | 2026-11-08 效果图用鲜橙 `#e65300`，白字实测 3.75:1 < AA 正文 4.5。若客户坚持鲜橙，需明示接受 AA 不达标或改方案（深字/加大字号到 ≥24px）；拍板前不动吸顶条与全站 117 处按钮（D10 的修复成果）。 |
 | **页面底纯白** | **已拍板（2026-12-05）**：`--ac-white` 由 `#fffdfb` 改为 `#ffffff` | 依据：CSS 里已有 49 处字面量 `#fff` 作背景，暖白 / 纯白 / 冷灰 `#f2f4f7` 三白同屏显脏（categories 首屏实测 `.page-band` 渲染 `rgb(255,253,251)` 紧贴 `rgb(242,244,247)`）。「禁纯白大面底」规则与 Don'ts 对应条目已同步废止。同批改动：`--ac-slate` `#5c6b7f`→`#4f5866`（次级文字 5.36→7.19:1）、`--ac-line` `#e3e7ee`→`#d5dbe3`（边框 1.22→1.39:1）、`.page-band :focus-visible` 移出白环规则（白环在白底上等于不可见）。`--ac-mist` 保持 `#f2f4f7` 不变——加深到 `#eef1f5` 会让 `.account-nav a:hover` 的橙字铺灰底从 4.54 掉到 4.42，跌破 AA。 |
 | **链接箭头后缀「→」** | **待客户拍板**；index.html 按效果图存量保留 | 与 Don'ts「不用箭头当按钮后缀」冲突；效果图（客户已认可方向）带箭头。若拍板去掉，全站移除并同步 Don'ts；Hallmark 63 持续报 FAIL 属预期（D11 同类豁免在案）。 |
 
