@@ -44,7 +44,7 @@
   <link rel="stylesheet" href="assets/vendors/bootstrap-5.3.8/css/bootstrap.min.css">
   <link rel="stylesheet" href="assets/vendors/swiper-11.1.14/swiper-bundle.min.css">
   <link rel="stylesheet" href="assets/css/common.css?v=20261217">
-  <link rel="stylesheet" href="assets/css/home.css?v=20261217">
+  <link rel="stylesheet" href="assets/css/home.css?v=20261217b">
 
   <!-- Structured Data: Organization + WebSite + Product list -->
   <script type="application/ld+json">
@@ -450,26 +450,29 @@
     </section>
 
     <!-- ======= Technology ======= -->
-    <section class="section-pad tech-band" id="technology" aria-labelledby="techHeading">
-      <div class="container">
-        <div class="row align-items-center g-4 g-lg-5">
-          <div class="col-lg-6">
-            <div class="tech-visual">
-              <img width="1792" height="1024" decoding="async" loading="lazy" src="assets/img/tech-exploded.webp" alt="Exploded view of a tactical flashlight: bezel, lens, reflector, LED board, body tube, battery and tail cap">
-            </div>
-          </div>
-          <div class="col-lg-6">
-            <span class="eyebrow">Our Technology</span>
-            <h2 id="techHeading" class="tech-title">Beam Technology That<br>Sets The Standard</h2>
-            <p class="tech-lead">Every Acebeam is engineered around a simple obsession: throw more light, farther, for longer. From vertical-chip SFT-60-W LEDs to precision LEP optics, our lights are built for people who can't afford to be in the dark.</p>
-            <ul class="tech-list">
-              <li><span class="tech-ico">①</span><div><strong>SFT-60-W Vertical Chip</strong><p>The vertical chip focuses output into a high-candela beam from a compact head.</p></div></li>
-              <li><span class="tech-ico">②</span><div><strong>USB-C Fast Charging</strong><p>Durable metal-covered port, power-bank output and in-light charging.</p></div></li>
-              <li><span class="tech-ico">③</span><div><strong>Mil-Spec Toughness</strong><p>HAIII hard-anodized aluminum, IP68 waterproof, impact tested to 1.5m.</p></div></li>
-              <li><span class="tech-ico">④</span><div><strong>Smart Temperature Control</strong><p>Active thermal regulation keeps output stable without cooking your hand.</p></div></li>
-            </ul>
-            <a class="btn btn-accent" href="all-products.html">Shop The Technology</a>
-          </div>
+    <!-- 对标线上 .home-adv 的满宽剖面照片带：≥1200 文字压图（左半幅净空区），
+         <1200 图文脱开、文字落纯 navy、图片单独成条。图片本身是论点（剖面图），
+         所以用 <img> 而非 CSS 背景图：可 lazy、可 alt、可按断点换构图。 -->
+    <section class="tech-section" id="technology" aria-labelledby="techHeading">
+      <div class="tech-adv">
+        <div class="tech-adv-copy">
+          <span class="eyebrow">Our Technology</span>
+          <h2 id="techHeading" class="tech-adv-title">Beam Technology That<br>Sets The Standard</h2>
+          <p class="tech-adv-lead">Circuit and optical advantages, engineered as one system: bezel, vertical-chip LED and driver board tuned together.</p>
+          <a class="btn btn-accent" href="all-products.html">Shop The Technology</a>
+        </div>
+        <img class="tech-adv-media" src="assets/img/adv-for-product-after.webp" width="1872" height="500" decoding="async" loading="lazy" alt="Exploded view of an Acebeam flashlight: bezel, lens, multi-reflector, vertical-chip LED board, driver circuit, battery tube and tail cap">
+      </div>
+
+      <!-- 读数条：原竖排的 4 条技术点换到底部横排（4→2→1 列），文案一条不丢 -->
+      <div class="tech-adv-specs">
+        <div class="container">
+          <ul>
+            <li><span class="tech-ico" aria-hidden="true">①</span><div><strong>SFT-60-W Vertical Chip</strong><p>The vertical chip focuses output into a high-candela beam from a compact head.</p></div></li>
+            <li><span class="tech-ico" aria-hidden="true">②</span><div><strong>USB-C Fast Charging</strong><p>Durable metal-covered port, power-bank output and in-light charging.</p></div></li>
+            <li><span class="tech-ico" aria-hidden="true">③</span><div><strong>Mil-Spec Toughness</strong><p>HAIII hard-anodized aluminum, IP68 waterproof, impact tested to 1.5m.</p></div></li>
+            <li><span class="tech-ico" aria-hidden="true">④</span><div><strong>Smart Thermal Control</strong><p>Active regulation keeps output stable without cooking your hand.</p></div></li>
+          </ul>
         </div>
       </div>
     </section>

@@ -297,41 +297,112 @@
 /* ---------- Featured ---------- */
 .featured { background: var(--ac-mist); }
 
-/* ---------- Technology band ---------- */
-.tech-band {
-  /* 左橙右蓝：文字列落在纯蓝侧保对比度；橙色作为图形大色块恢复饱和度 */
-  background: linear-gradient(90deg, var(--ac-beacon) 0%, var(--ac-beacon-text) 22%, var(--ac-navy) 48%);
-  color: rgba(255, 255, 255, .85);
-}
-@media (max-width: 991.98px) {
-  /* 堆叠后文字占满整行，横向渐变会让白字落上橙侧 */
-  .tech-band { background: var(--ac-navy); }
-}
-.tech-band .eyebrow { color: var(--ac-beacon); }
-.tech-band .eyebrow::before { background: var(--ac-beacon); }
-.tech-visual {
-  border-radius: var(--radius-lg);
+/* ---------- Technology：满宽剖面照片带（对标线上 .home-adv） ----------
+   结构：.tech-adv（照片带）+ .tech-adv-specs（底部读数条），同属 #technology。
+   图片走 <img> 而不是 CSS 背景图——同一元素要承担两种角色：≥1200 绝对定位当背景层，
+   <1200 回文档流当独立图带。背景图无法进文档流（否则得为移动端复制 DOM 或固定高度回退白字压图），
+   且它失去 alt / lazy / 按断点换构图的能（这张图是论点，不是装饰）。 */
+.tech-adv {
+  position: relative;
+  isolation: isolate;
+  background: var(--ac-navy);            /* 图片未解码时的兜底底色 */
+  color: var(--ac-white);
   overflow: hidden;
-  box-shadow: 0 24px 60px rgba(5, 28, 44, .4); /* 夜航蓝着色阴影，禁纯黑（Elevation 契约） */
-  border: 1px solid rgba(255, 255, 255, .12);
+  /* 文字列垂直居中；高度跟图片比例走（26.7vw ≈ 1÷3.744），
+     用 min-height 而不是定高：万一文案更长区块自己变高，绝不把文字裁掉 */
+  display: flex;
+  align-items: center;
+  min-height: clamp(340px, 26.7vw, 500px);
 }
-.tech-visual img { width: 100%; display: block; }
-.tech-title { color: #fff; font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 800; text-transform: uppercase; margin-bottom: 1.1rem; }
-.tech-lead { color: rgba(255, 255, 255, .72); font-size: 1.02rem; margin-bottom: 1.8rem; }
-.tech-list { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; gap: .4rem; }
-.tech-list li {
-  display: flex; gap: 1rem; align-items: flex-start;
-  padding: .7rem 0; border-bottom: 1px dashed rgba(255,255,255,.14);
+.tech-adv .tech-adv-media {
+  position: absolute; inset: 0; z-index: -2;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: left center;         /* 左半幅净空留给文字 */
 }
-.tech-list li:last-child { border-bottom: none; }
+/* 罩层：照片左侧黑区本身实测为纯黑（亮度 0.000，白字原始 21:1），重径向罩是多余的。
+   只保留左下角一抹：压住照片左下那片橙辉光，避免橙色 CTA 压在辉光上发糊；
+   78%×96% 的小椭圆在 70% 处已完全透光，不碰右侧产品。 */
+.tech-adv::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(78% 96% at 0% 100%,
+    rgba(5, 28, 44, .88) 0%,
+    rgba(5, 28, 44, .55) 38%,
+    rgba(5, 28, 44, 0) 70%);
+}
+/* 底边 16% 落化回 navy，照片自然融进下方读数条（去掉橙色辉光与 navy 的硬接缝） */
+.tech-adv::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 16%; z-index: -1;
+  background: linear-gradient(to top, var(--ac-navy) 0%, rgba(5, 28, 44, 0) 100%);
+}
+.tech-adv-copy {
+  /* 用 margin 亲手锚定到照片带左缘，不用居中容器：
+     ① 容器在 ≥1580 时左边距达 168px，会把文字列整体推进产品区（实测 1920 右边界 775 ，黑区只到 637）；
+     ② border-box 下用 padding 做锚定会被 max-width 吃掉，列宽凭空减 70px。 */
+  position: relative;
+  z-index: 1;
+  margin-inline-start: clamp(.75rem, 5vw, 6rem);
+  max-width: min(27vw, 34rem);
+  padding-block: clamp(1.1rem, 1.8vw, 1.9rem);
+}
+.tech-adv .eyebrow { color: var(--ac-beacon); }
+.tech-adv .eyebrow::before { background: var(--ac-beacon); }
+.tech-adv-title {
+  color: #fff;
+  /* 2 行品牌标题：1.75vw 保证最长的 "BEAM TECHNOLOGY THAT"（20 字符）在 27vw 列宽内不断行 */
+  font-size: clamp(1.25rem, 1.75vw, 1.7rem);
+  font-weight: 800; letter-spacing: .01em; text-transform: uppercase;
+  line-height: 1.14; margin: .1rem 0 .7rem;
+}
+.tech-adv-lead { color: rgba(255, 255, 255, .78); font-size: .95rem; line-height: 1.68; margin-bottom: 1.2rem; }
+
+/* 读数条：把原来竖排的 4 条技术点摊成 4 列，内容一条不丢 */
+.tech-adv-specs { background: var(--ac-navy); color: rgba(255, 255, 255, .78); }
+.tech-adv-specs ul {
+  list-style: none; margin: 0; padding: clamp(1.5rem, 2.4vw, 2rem) 0;
+  display: grid; gap: 1.1rem 1.7rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.tech-adv-specs li { display: flex; gap: .75rem; align-items: flex-start; }
+.tech-adv-specs strong {
+  display: block; color: #fff;
+  font-family: var(--font-display); font-size: .84rem;
+  letter-spacing: .03em; line-height: 1.35;
+}
+.tech-adv-specs p { margin: .25rem 0 0; font-size: .79rem; line-height: 1.6; color: rgba(255, 255, 255, .62); }
 .tech-ico {
-  flex: none; width: 34px; height: 34px; border-radius: 10px;
-  background: rgba(230,83,0,.18); color: var(--ac-beacon);
-  font-family: var(--font-display); font-weight: 800; font-size: .9rem;
+  flex: none; width: 30px; height: 30px; border-radius: 9px;
+  /* 序号用白字：橙字压「18% 橙叠 navy」#2e2624 只有 3.95，实际渲染里几乎认不出字。
+     白字 14.8 ✅，品牌橙留在徽标底色上 */
+  background: rgba(230, 83, 0, .18); color: var(--ac-white);
+  font-family: var(--font-display); font-weight: 800; font-size: .82rem;
   display: inline-flex; align-items: center; justify-content: center;
 }
-.tech-list strong { display: block; color: #fff; font-family: var(--font-display); font-size: .92rem; letter-spacing: .03em; }
-.tech-list p { margin: .15rem 0 0; color: rgba(255,255,255,.62); font-size: .84rem; }
+
+/* <1200：图文脱开——文字落纯 navy，图片单独成条（按比例压到 265px 高塞不下文字，
+   强行拉高又会裁掉剖面尾部，脱开是唯一干净的解法） */
+@media (max-width: 1199.98px) {
+  .tech-adv { display: block; min-height: 0; }
+  .tech-adv::before,
+  .tech-adv::after { display: none; }
+  /* 移动端文字落纯 navy 后回归页面栅格：把带内衬换成容器等效值 */
+  .tech-adv-copy {
+    max-width: none;
+    margin-inline: 0;
+    padding-inline: max(.75rem, calc((100vw - 1140px) / 2 + .75rem));
+    padding-block: clamp(2.2rem, 5vw, 3rem);
+  }
+  .tech-adv .tech-adv-media {
+    position: static; width: 100%; height: auto;
+    /* 2.8:1 而 16:9：原图是 3.744:1 的横向长条，16:9 会横向裁掉 52%（尾盖被切），
+       2.8:1 只裁 ≈25%，仍然是一条“带”而不是巨图 */
+    aspect-ratio: 2.8 / 1; object-fit: cover; object-position: center;
+  }
+  .tech-adv-specs ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 575.98px) {
+  .tech-adv-specs ul { grid-template-columns: 1fr; gap: .9rem; }
+}
 
 /* ---------- News ---------- */
 .news-section { background: var(--ac-white); }
