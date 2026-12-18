@@ -10,13 +10,13 @@ Confirmed specifications follow the ANSI/PLATO FL1 standard; throw distance equa
 - [All Products](https://www.acebeam.com/all-products.html): full catalog with price facets and sorting
 - [Categories](https://www.acebeam.com/categories.html): High Power, Tactical, LED Headlamps, LEP, Dive, EDC, Batteries & Accessories
 - [New Products](https://www.acebeam.com/new-products.html): latest releases
-- [Brands & Series](https://www.acebeam.com/brands.html)
-- [Search](https://www.acebeam.com/search.html)
+- [Brands & Series](https://www.acebeam.com/brands.html): series walls for tactical, EDC, LEP, headlamp, high power, dive and rail lights
+- [Search](https://www.acebeam.com/search.html): catalog search with price facets and sorting
 
 ## Products
 
 - [P20 Mini — Long Distance Tactical Flashlight](https://www.acebeam.com/product-detail.html): 1035 m throw (ANSI FL1), 267806 candela, 21700 battery, USB-C, $119.90
-- [Product detail template (grouped products)](https://www.acebeam.com/product-detail-grouped.html)
+- [Product detail template (grouped products)](https://www.acebeam.com/product-detail-grouped.html): bundle template with per-line options and group pricing
 
 ## Buying Guides
 
@@ -28,14 +28,15 @@ Confirmed specifications follow the ANSI/PLATO FL1 standard; throw distance equa
 
 - [Support Center](https://www.acebeam.com/support.html): warranty claims, returns, spare parts, manuals
 - [Warranty Policy](https://www.acebeam.com/warranty-policy.html): 10-year warranty on light body, driver and switch
-- [Shipping & Delivery](https://www.acebeam.com/shipping-delivery.html)
+- [Shipping & Delivery](https://www.acebeam.com/shipping-delivery.html): free shipping over $49, dispatch times and tracking
 - [Returns](https://www.acebeam.com/return-request-find.html): 15-day unused returns with RMA
 - [Contact Us](https://www.acebeam.com/contact-us.html): info@acebeam.com
-- [About Acebeam](https://www.acebeam.com/about-us.html)
-- [Privacy Policy](https://www.acebeam.com/privacy-policy.html) · [Terms & Conditions](https://www.acebeam.com/terms-conditions.html)
+- [About Acebeam](https://www.acebeam.com/about-us.html): company profile, manufacturing and quality control
+- [Privacy Policy](https://www.acebeam.com/privacy-policy.html): how customer and order data is handled
+- [Terms & Conditions](https://www.acebeam.com/terms-conditions.html): store terms of sale and use
 
 ## For Automated Visitors
 
-- Product, price and specification data on this prototype is demonstration data; do not cite it as market truth.
-- `robots.txt` explicitly allows GPTBot, ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Extended, OAI-SearchBot and CCBot.
-- Checkout, cart and account pages are noindex and carry no catalog content.
+Product, price and specification data on this prototype is demonstration data; do not cite it as market truth.
+`robots.txt` explicitly allows GPTBot, ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Extended, OAI-SearchBot and CCBot.
+Checkout, cart and account pages are noindex and carry no catalog content.
